@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-stress
+  labels:
+    app: nginx-stress
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-stress
+  template:
+    metadata:
+      labels:
+        app: nginx-stress
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "1"
+              memory: "3Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
+
